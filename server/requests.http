@@ -1,0 +1,79 @@
+### Health
+GET http://localhost:3001/api/health
+
+### Boards
+GET http://localhost:3001/api/
+
+POST http://localhost:3001/api/
+Content-Type: application/json
+
+{
+  "title": "My Board",
+  "description": "Demo"
+}
+
+GET http://localhost:3001/api/{{boardId}}
+
+PATCH http://localhost:3001/api/{{boardId}}
+Content-Type: application/json
+
+{
+  "title": "New title"
+}
+
+DELETE http://localhost:3001/api/{{boardId}}
+
+POST http://localhost:3001/api/{{boardId}}/lists/reorder
+Content-Type: application/json
+
+{
+  "sourceIndex": 1,
+  "destinationIndex": 0
+}
+
+### Lists
+GET http://localhost:3001/api/boards/{{boardId}}/lists
+
+POST http://localhost:3001/api/boards/{{boardId}}/lists
+Content-Type: application/json
+
+{
+  "title": "To Do"
+}
+
+PATCH http://localhost:3001/api/boards/{{boardId}}/lists/{{listId}}
+Content-Type: application/json
+
+{
+  "title": "Updated List"
+}
+
+DELETE http://localhost:3001/api/boards/{{boardId}}/lists/{{listId}}
+
+### Cards
+GET http://localhost:3001/api/lists/{{listId}}/cards
+
+POST http://localhost:3001/api/lists/{{listId}}/cards
+Content-Type: application/json
+
+{
+  "title": "Card 1",
+  "description": "Description"
+}
+
+PATCH http://localhost:3001/api/lists/{{listId}}/cards/{{cardId}}
+Content-Type: application/json
+
+{
+  "title": "Updated Card"
+}
+
+DELETE http://localhost:3001/api/lists/{{listId}}/cards/{{cardId}}
+
+POST http://localhost:3001/api/cards/{{cardId}}/move
+Content-Type: application/json
+
+{
+  "toListId": "{{targetListId}}",
+  "toIndex": 0
+}
